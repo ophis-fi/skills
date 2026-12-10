@@ -6,7 +6,7 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-ophis%40ophis--fi-d97757?style=flat-square)](https://github.com/ophis-fi/skills)
 [![HOL trust score](https://hol.org/api/registry/badges/plugin?slug=ophis%2Fophis&metric=trust)](https://hol.org/registry/plugins/ophis%2Fophis)
 
-Official [Ophis](https://ophis.fi) plugin marketplace for Claude Code. Ophis is an intent-based DEX built on CoW Protocol: MEV-protected, gasless for the trader, keyless, and non-custodial. Trading is live on 12 EVM chains.
+Official [Ophis](https://ophis.fi) plugin marketplace for Claude Code. Ophis is an intent-based DEX built on CoW Protocol: MEV-protected, gasless for the trader, keyless, and non-custodial. The MCP server configures 13 EVM mainnets plus Sepolia.
 
 > Not to be confused with [njayp/ophis](https://github.com/njayp/ophis), an unrelated Go library for MCP. This is Ophis the DEX at [ophis.fi](https://ophis.fi).
 
@@ -100,19 +100,19 @@ For a stdio-only client like Claude Desktop, bridge with `npx -y mcp-remote http
 
 | Plugin | What it does |
 | --- | --- |
-| `ophis` | Swap tokens onchain via the Ophis MCP server (quote, build, submit, balances, portfolio, prices, gas, fee-rebate tier) plus the `ophis-swap` workflow skill. |
+| `ophis` | Swap tokens onchain via the Ophis MCP server (quote, build, submit, balances, portfolio, prices, gas, integrator earnings) plus the `ophis-swap` workflow skill. |
 
 ## About the `ophis` plugin
 
 Installing it wires up the Ophis MCP server (`https://mcp.ophis.fi/mcp`) and adds a skill that teaches the agent how to trade safely. The swap path is non-custodial: the server builds an unsigned order, the agent signs it with its own wallet, and the server relays the signed order. The receiver is always the signer.
 
-The 14 tools are `parse_intent`, `resolve_token`, `list_chains`, `get_quote`, `expected_surplus`, `build_order`, `validate_order`, `submit_order`, `lookup_tier`, `get_integrator_earnings`, `get_balances`, `get_portfolio`, `get_gas`, and `get_token_chart`. `submit_order` is the only state-changing tool; `resolve_token` maps a symbol to its canonical address and fails closed, so an agent never swaps into a token that merely spoofs a well-known symbol.
+The 13 tools are `parse_intent`, `resolve_token`, `list_chains`, `get_quote`, `expected_surplus`, `build_order`, `validate_order`, `submit_order`, `get_integrator_earnings`, `get_balances`, `get_portfolio`, `get_gas`, and `get_token_chart`. `submit_order` is the only state-changing tool; `resolve_token` maps a symbol to its canonical address and fails closed, so an agent never swaps into a token that merely spoofs a well-known symbol.
 
 See [`plugins/ophis/README.md`](plugins/ophis/README.md) for details.
 
 ## Supported chains
 
-Trading is live on Ethereum (1), Optimism (10), BNB Chain (56), Gnosis (100), Unichain (130), Polygon (137), Base (8453), Arbitrum (42161), Avalanche (43114), Plasma (9745), Ink (57073), and Linea (59144). `list_chains` reports the authoritative live set at runtime.
+The MCP server configures 13 EVM mainnets plus Sepolia. Call `list_chains` for current chain IDs, orderbook hosts and settlement contracts. Request a quote to check availability for a particular pair.
 
 ## Links
 

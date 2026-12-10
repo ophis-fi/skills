@@ -64,18 +64,17 @@ If the host is Claude Code, install the plugin instead, which adds both the MCP 
 
 ## Available tools
 
-After installation the agent has 14 tools:
+After installation the agent has 13 tools:
 
 - `parse_intent`: turn plain English ("swap 100 USDC for ETH on Base") into sell token, buy token, amount, and chain.
 - `resolve_token`: map a symbol to its canonical address. Fails closed, so a spoofed token with a familiar symbol is not returned.
-- `list_chains`: the authoritative live (tradeable) and paused chain sets.
+- `list_chains`: configured orderbook chains and any paused chains.
 - `get_quote`: a best-execution quote for a sell or buy.
 - `expected_surplus`: compares an Ophis quote against a public aggregator and returns the difference in basis points.
 - `build_order`: returns an unsigned, bounded order plus the EIP-712 typed data to sign.
 - `validate_order`: offline preflight for an order built outside `build_order`; catches wrong orderbook host, wrong EIP-712 domain, appData hash mismatch, unpinned receiver, and similar silent failures before signing. Read-only.
 - `submit_order`: relays a signed order to the orderbook. This is the only state-changing tool.
-- `lookup_tier`: a wallet's fee-rebate tier and rebate percentage.
-- `get_integrator_earnings`: an integrator's routed volume, fees charged, and referral rebate paid to date, looked up by appCode. Read-only.
+- `get_integrator_earnings`: an integrator's routed volume, Ophis base fees, and integrator fees on externally hosted chains, looked up by appCode. Read-only.
 - `get_balances`, `get_portfolio`: native and ERC-20 balances on one chain or across chains.
 - `get_gas`: current gas price (informational; trades are gasless for the trader).
 - `get_token_chart`: OHLCV price history.
@@ -85,7 +84,7 @@ The flow is non-custodial: `build_order` returns an unsigned order, the agent si
 ## Verify the installation
 
 1. Restart the client so it loads the new server.
-2. Ask the agent to call `list_chains`. A successful call returns the tradeable chain set (Ethereum, Optimism, BNB Chain, Gnosis, Unichain, Polygon, Base, Arbitrum, Avalanche, Plasma, Ink, Linea), which confirms the server is connected. No key is required, so this should succeed immediately.
+2. Call `list_chains` to verify the connection and inspect the configured EVM networks, including Arc, Robinhood Chain and Sepolia.
 
 ## Troubleshooting
 

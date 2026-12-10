@@ -36,7 +36,7 @@ The MCP Registry entry is the canonical source feed. Downstream MCP catalogs tha
 /plugin install ophis@ophis-fi
 ```
 
-The plugin is the only path that also installs the `ophis-swap` skill. Every other client below installs the MCP server alone, which gives the agent the 14 tools but not the workflow guidance.
+The plugin is the only path that also installs the `ophis-swap` skill. Every other client below installs the MCP server alone, which gives the agent the 13 tools but not the workflow guidance.
 
 ### Cursor
 
@@ -119,11 +119,11 @@ Claude Desktop expects a stdio command, so bridge the remote server with `mcp-re
 
 ## What you get
 
-14 tools: `parse_intent`, `resolve_token`, `list_chains`, `get_quote`, `expected_surplus`, `build_order`, `validate_order`, `submit_order`, `lookup_tier`, `get_integrator_earnings`, `get_balances`, `get_portfolio`, `get_gas`, `get_token_chart`. `submit_order` is the only state-changing tool; everything else reads or builds. `resolve_token` maps a symbol to its canonical address and fails closed, so an agent never swaps into a token that merely spoofs a well-known symbol. No API key is required at any step.
+13 tools: `parse_intent`, `resolve_token`, `list_chains`, `get_quote`, `expected_surplus`, `build_order`, `validate_order`, `submit_order`, `get_integrator_earnings`, `get_balances`, `get_portfolio`, `get_gas`, `get_token_chart`. `submit_order` is the only state-changing tool; everything else reads or builds. `resolve_token` maps a symbol to its canonical address and fails closed, so an agent never swaps into a token that merely spoofs a well-known symbol. No API key is required at any step.
 
 ## Supported chains
 
-Trading is live on Ethereum (1), Optimism (10), BNB Chain (56), Gnosis (100), Unichain (130), Polygon (137), Base (8453), Arbitrum (42161), Avalanche (43114), Plasma (9745), Ink (57073), and Linea (59144). `list_chains` reports the authoritative live set at runtime.
+The MCP server configures 13 EVM mainnets plus Sepolia. Call `list_chains` for current chain IDs, orderbook hosts and settlement contracts. Request a quote to check availability for a particular pair.
 
 ## Links
 
