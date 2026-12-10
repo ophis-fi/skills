@@ -6,7 +6,7 @@
     "url": "https://ophis.fi"
   },
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Official Ophis plugins for AI coding agents."
   },
   "plugins": [

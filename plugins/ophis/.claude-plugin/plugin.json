@@ -1,7 +1,7 @@
 {
   "name": "ophis",
-  "description": "Swap tokens onchain via Ophis: an intent-based DEX (a CoW Protocol deployment) that is MEV-protected, gasless for the trader, keyless, and rebate-eligible. Bundles the Ophis MCP server (quote, build, submit, balances, portfolio, prices, gas, fee-rebate tier) and the ophis-swap workflow skill.",
-  "version": "0.1.0",
+  "description": "Build bounded EVM swap orders through Ophis. The trader signs offchain and solvers compete to settle the order. Bundles the Ophis MCP server (quote, build, submit, balances, portfolio, prices, gas, integrator earnings) and the ophis-swap workflow skill.",
+  "version": "0.1.1",
   "author": {
     "name": "Ophis",
     "email": "contact@ophis.fi",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://ophis.fi",
   "repository": "https://github.com/ophis-fi/skills",
+  "privacyPolicyUrl": "https://swap.ophis.fi/#/legal",
   "license": "MIT",
   "keywords": [
     "defi",
